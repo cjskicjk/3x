@@ -7,7 +7,7 @@
 SSH 登录服务器后执行，全自动安装，不用域名、不用交互：
 
 ```bash
-XUI_AUTO=1 bash <(curl -Ls https://raw.githubusercontent.com/Teminuosi/3x-ui/main/install.sh)
+XUI_AUTO=1 bash <(curl -Ls https://raw.githubusercontent.com/cjskicjk/3x/main/install.sh)
 ```
 
 装完会生成随机的面板端口、用户名、密码和访问路径，务必记下来。
