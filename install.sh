@@ -1452,22 +1452,22 @@ install_x-ui() {
     echo -e "${yellow}提示：随时可以在服务器上运行 ${green}x-ui settings${plain}${yellow} 来查看面板 URL、用户名和密码。${plain}"
     echo -e ""
     echo -e "┌───────────────────────────────────────────────────────┐
-│  ${blue}x-ui control menu usages (subcommands):${plain}              │
+│  ${blue}x-ui 控制菜单用法（子命令）：${plain}              │
 │                                                       │
-│  ${blue}x-ui${plain}              - Admin Management Script          │
-│  ${blue}x-ui start${plain}        - Start                            │
-│  ${blue}x-ui stop${plain}         - Stop                             │
-│  ${blue}x-ui restart${plain}      - Restart                          │
-│  ${blue}x-ui status${plain}       - Current Status                   │
-│  ${blue}x-ui settings${plain}     - Current Settings                 │
-│  ${blue}x-ui enable${plain}       - Enable Autostart on OS Startup   │
-│  ${blue}x-ui disable${plain}      - Disable Autostart on OS Startup  │
-│  ${blue}x-ui log${plain}          - Check logs                       │
-│  ${blue}x-ui banlog${plain}       - Check Fail2ban ban logs          │
-│  ${blue}x-ui update${plain}       - Update                           │
-│  ${blue}x-ui legacy${plain}       - Legacy version                   │
-│  ${blue}x-ui install${plain}      - Install                          │
-│  ${blue}x-ui uninstall${plain}    - Uninstall                        │
+│  ${blue}x-ui${plain}              - 管理菜单脚本          │
+│  ${blue}x-ui start${plain}        - 启动                            │
+│  ${blue}x-ui stop${plain}         - 停止                             │
+│  ${blue}x-ui restart${plain}      - 重启                          │
+│  ${blue}x-ui status${plain}       - 当前状态                   │
+│  ${blue}x-ui settings${plain}     - 当前设置                 │
+│  ${blue}x-ui enable${plain}       - 开启开机自启   │
+│  ${blue}x-ui disable${plain}      - 关闭开机自启  │
+│  ${blue}x-ui log${plain}          - 查看日志                       │
+│  ${blue}x-ui banlog${plain}       - 查看 Fail2ban 封禁日志          │
+│  ${blue}x-ui update${plain}       - 更新                           │
+│  ${blue}x-ui legacy${plain}       - 安装旧版本                   │
+│  ${blue}x-ui install${plain}      - 安装                          │
+│  ${blue}x-ui uninstall${plain}    - 卸载                        │
 └───────────────────────────────────────────────────────┘"
 }
 
