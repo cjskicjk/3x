@@ -84,7 +84,7 @@ if [[ "$1" == "purge" || "$1" == "uninstall" || "$1" == "--purge" ]]; then
     rm -f /usr/bin/x-ui /usr/bin/x-ui-temp
 
     echo -e "${green}完成。x-ui 已被完全卸载。${plain}"
-    echo -e "重新安装命令：${green}bash <(curl -Ls https://raw.githubusercontent.com/Teminuosi/3x-ui/main/install.sh)${plain}"
+    echo -e "重新安装命令：${green}bash <(curl -Ls https://raw.githubusercontent.com/cjskicjk/3x/main/install.sh)${plain}"
     exit 0
 fi
 
@@ -405,7 +405,7 @@ setup_ip_certificate() {
             echo -e "${yellow}端口 ${WebPort} 正被占用。${plain}"
 
             local alt_port=""
-            auto_read alt_port "" "Enter another port for acme.sh standalone listener (leave empty to abort): "
+            auto_read alt_port "" "为 acme.sh 独立监听器输入另一个端口（留空以中止）："
             alt_port="${alt_port// /}"
             if [[ -z "${alt_port}" ]]; then
                 echo -e "${red}端口 ${WebPort}已被占用；无法继续。${plain}"
@@ -564,7 +564,7 @@ ssl_cert_issue() {
 
     # get the port number for the standalone server
     local WebPort=80
-    auto_read WebPort "80" "Please choose which port to use (default is 80): "
+    auto_read WebPort "80" "请选择要使用的端口（默认为 80）："
     if [[ ${WebPort} -gt 65535 || ${WebPort} -lt 1 ]]; then
         echo -e "${yellow}你输入的 ${WebPort} 无效，将使用默认端口 80。${plain}"
         WebPort=80
@@ -595,7 +595,7 @@ ssl_cert_issue() {
     reloadCmd="systemctl restart x-ui || rc-service x-ui restart"
     echo -e "${green}Default --reloadcmd for ACME is: ${yellow}systemctl restart x-ui || rc-service x-ui restart${plain}"
     echo -e "${green}此命令将在每次签发和续期证书时运行。${plain}"
-    auto_read setReloadcmd "n" "Would you like to modify --reloadcmd for ACME? (y/n): "
+    auto_read setReloadcmd "n" "您是否要修改 ACME 的 --reloadcmd？(y/n)："
     if [[ "$setReloadcmd" == "y" || "$setReloadcmd" == "Y" ]]; then
         echo -e "\n${green}\t1.${plain} 预设：systemctl reload nginx ; systemctl restart x-ui"
         echo -e "${green}\t2.${plain} 输入您自己的命令"
@@ -661,7 +661,7 @@ ssl_cert_issue() {
     systemctl start x-ui 2> /dev/null || rc-service x-ui start 2> /dev/null
 
     # Prompt user to set panel paths after successful certificate installation
-    auto_read setPanel "y" "Would you like to set this certificate for the panel? (y/n): "
+    auto_read setPanel "y" "您是否要为此面板设置此证书？(y/n)："
     if [[ "$setPanel" == "y" || "$setPanel" == "Y" ]]; then
         local webCertFile="/root/cert/${domain}/fullchain.pem"
         local webKeyFile="/root/cert/${domain}/privkey.pem"
@@ -929,7 +929,7 @@ config_after_install() {
             echo -e "${green}═══════════════════════════════════════════${plain}"
             echo -e "  1) SQLite     （默认 — 推荐用于客户端少于 1000 个的情况）"
             echo -e "  2) PostgreSQL（推荐用于高客户端数量/多节点）"
-            auto_read db_choice "1" "Choose [1]: "
+            auto_read db_choice "1" "请选择 [1]："
             db_choice="${db_choice:-1}"
             if [[ "$db_choice" == "2" ]]; then
                 local xui_env_file
@@ -951,11 +951,11 @@ config_after_install() {
                     echo ""
                     echo -e "  1) 本地安装 PostgreSQL 并创建一个专用用户/数据库（推荐）"
                     echo -e "  2) 使用现有的 PostgreSQL 服务器（输入 DSN）"
-                    read -rp "Choose [1]: " pg_mode
+                    read -rp "请选择 [1]：" pg_mode
                     pg_mode="${pg_mode:-1}"
                     if [[ "$pg_mode" == "2" ]]; then
                         while [[ -z "$xui_dsn" ]]; do
-                            read -rp "Enter PostgreSQL DSN (postgres://user:pass@host:port/dbname?sslmode=disable): " xui_dsn
+                            read -rp "请输入 PostgreSQL DSN（postgres://user:pass@host:port/dbname?sslmode=disable）：" xui_dsn
                             xui_dsn="${xui_dsn// /}"
                         done
                         db_label="PostgreSQL (external)"
@@ -970,7 +970,7 @@ config_after_install() {
                             echo -e "  2) 改为输入外部 DSN"
                             echo -e "  3) 中止安装"
                             echo -e "  4) 回退到 SQLite"
-                            read -rp "Choose [1]: " pg_fail
+                            read -rp "请选择 [1]：" pg_fail
                             pg_fail="${pg_fail:-1}"
                             case "$pg_fail" in
                                 2) pg_mode="2" ;;
@@ -995,7 +995,7 @@ EOF
                 fi
             fi
 
-            auto_read config_confirm "n" "Would you like to customize the Panel Port settings? (If not, a random port will be applied) [y/n]: "
+            auto_read config_confirm "n" "是否要自定义面板端口设置？（不自定义将使用随机端口）[y/n]："
             if [[ "${config_confirm}" == "y" || "${config_confirm}" == "Y" ]]; then
                 read -rp "请设置面板端口：" config_port
                 echo -e "${yellow}你的面板端口是：${config_port}${plain}"
@@ -1308,7 +1308,7 @@ install_x-ui() {
             exit 1
         fi
     fi
-    curl -4fLRo /usr/bin/x-ui-temp https://raw.githubusercontent.com/Teminuosi/3x-ui/main/x-ui.sh
+    curl -4fLRo /usr/bin/x-ui-temp https://raw.githubusercontent.com/cjskicjk/3x/main/x-ui.sh
     if [[ $? -ne 0 ]]; then
         echo -e "${red}下载 x-ui.sh 失败${plain}"
         exit 1

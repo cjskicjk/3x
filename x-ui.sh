@@ -94,7 +94,7 @@ confirm() {
 }
 
 confirm_restart() {
-    confirm "Restart the panel, Attention: Restarting the panel will also restart xray" "y"
+    confirm "重启面板，注意：重启面板也会重启 xray" "y"
     if [[ $? == 0 ]]; then
         restart
     else
@@ -108,7 +108,7 @@ before_show_menu() {
 }
 
 install() {
-    bash <(curl -Ls https://raw.githubusercontent.com/Teminuosi/3x-ui/main/install.sh)
+    bash <(curl -Ls https://raw.githubusercontent.com/cjskicjk/3x/main/install.sh)
     if [[ $? == 0 ]]; then
         if [[ $# == 0 ]]; then
             start
@@ -119,7 +119,7 @@ install() {
 }
 
 update() {
-    confirm "This function will update all x-ui components to the latest version, and the data will not be lost. Do you want to continue?" "y"
+    confirm "此功能将把所有 x-ui 组件更新到最新版本，数据不会丢失。是否继续？" "y"
     if [[ $? != 0 ]]; then
         LOGE "已取消"
         if [[ $# == 0 ]]; then
@@ -129,6 +129,8 @@ update() {
     fi
     bash <(curl -Ls https://raw.githubusercontent.com/Teminuosi/3x-ui/main/update.sh)
     if [[ $? == 0 ]]; then
+        # 上游 update.sh 会把菜单换回英文版，更新完立刻换回中文菜单
+        curl -fLRo /usr/bin/x-ui https://raw.githubusercontent.com/cjskicjk/3x/main/x-ui.sh && chmod +x /usr/bin/x-ui
         LOGI "更新完成，面板已自动重启"
         before_show_menu
     fi
@@ -136,7 +138,7 @@ update() {
 
 update_menu() {
     echo -e "${yellow}正在更新菜单${plain}"
-    confirm "This function will update the menu to the latest changes." "y"
+    confirm "此功能将把菜单更新到最新版本。" "y"
     if [[ $? != 0 ]]; then
         LOGE "已取消"
         if [[ $# == 0 ]]; then
@@ -173,6 +175,9 @@ legacy_version() {
 
     echo "正在下载并安装面板版本 v$tag_version..."
     eval $install_command
+    # 旧版本安装脚本装的是英文菜单，装完换回中文菜单
+    curl -fLRo /usr/bin/x-ui https://raw.githubusercontent.com/cjskicjk/3x/main/x-ui.sh && chmod +x /usr/bin/x-ui
+    echo -e "${green}已换回中文菜单，重新运行 x-ui 即可。${plain}"
 }
 
 # Function to handle the deletion of the script file
@@ -223,7 +228,7 @@ purge_x_ui_files() {
 }
 
 uninstall() {
-    confirm "Are you sure you want to uninstall the panel? xray will also uninstalled!" "n"
+    confirm "确定要卸载面板吗？xray 也会一并卸载！" "n"
     if [[ $? != 0 ]]; then
         if [[ $# == 0 ]]; then
             show_menu
@@ -239,7 +244,7 @@ uninstall() {
     echo ""
     echo -e "卸载成功。\n"
     echo "如果您需要再次安装此面板，可以使用以下命令："
-    echo -e "${green}bash <(curl -Ls https://raw.githubusercontent.com/Teminuosi/3x-ui/main/install.sh)${plain}"
+    echo -e "${green}bash <(curl -Ls https://raw.githubusercontent.com/cjskicjk/3x/main/install.sh)${plain}"
     echo ""
     # Trap the SIGTERM signal
     trap delete_script SIGTERM
@@ -247,7 +252,7 @@ uninstall() {
 }
 
 reset_user() {
-    confirm "Are you sure to reset the username and password of the panel?" "n"
+    confirm "确定要重置面板的用户名和密码吗？" "n"
     if [[ $? != 0 ]]; then
         if [[ $# == 0 ]]; then
             show_menu
@@ -301,7 +306,7 @@ reset_webbasepath() {
 }
 
 reset_config() {
-    confirm "Are you sure you want to reset all panel settings, Account data will not be lost, Username and password will not change" "n"
+    confirm "确定要重置所有面板设置吗？账号数据不会丢失，用户名和密码不会改变" "n"
     if [[ $? != 0 ]]; then
         if [[ $# == 0 ]]; then
             show_menu
@@ -684,7 +689,7 @@ enable_bbr() {
 }
 
 update_shell() {
-    curl -fLRo /usr/bin/x-ui -z /usr/bin/x-ui https://github.com/Teminuosi/3x-ui/raw/main/x-ui.sh
+    curl -fLRo /usr/bin/x-ui -z /usr/bin/x-ui https://raw.githubusercontent.com/cjskicjk/3x/main/x-ui.sh
     if [[ $? != 0 ]]; then
         echo ""
         LOGE "下载脚本失败，请检查本机是否能够连接 GitHub"
@@ -1197,7 +1202,7 @@ ssl_cert_issue_main() {
             echo -e "这将使用短期（shortlived）配置文件为您的服务器 IP 获取证书。"
             echo -e "${yellow}证书有效期约 6 天，通过 acme.sh 定时任务自动续期。${plain}"
             echo -e "${yellow}端口 80 必须开放且可从互联网访问。${plain}"
-            confirm "Do you want to proceed?" "y"
+            confirm "是否继续？" "y"
             if [[ $? == 0 ]]; then
                 ssl_cert_issue_for_ip
             fi
@@ -1623,7 +1628,7 @@ ssl_cert_issue_CF() {
     LOGI "4. 证书签发后，系统将提示您为面板设置证书（可选）。"
     LOGI "5. 该脚本还支持安装后自动续期 SSL 证书。"
 
-    confirm "Do you confirm the information and wish to proceed? [y/n]" "y"
+    confirm "确认以上信息并继续吗？[y/n]" "y"
 
     if [ $? -eq 0 ]; then
         # Check for acme.sh first
@@ -1820,7 +1825,7 @@ iplimit_main() {
             show_menu
             ;;
         1)
-            confirm "Proceed with installation of Fail2ban & IP Limit?" "y"
+            confirm "继续安装 Fail2ban 和 IP 限制吗？" "y"
             if [[ $? == 0 ]]; then
                 install_iplimit
             else
@@ -1842,7 +1847,7 @@ iplimit_main() {
             iplimit_main
             ;;
         3)
-            confirm "Proceed with Unbanning everyone from IP Limit jail?" "y"
+            confirm "继续解封 IP 限制中的所有人吗？" "y"
             if [[ $? == 0 ]]; then
                 fail2ban-client reload --restart --unban 3x-ipl
                 truncate -s 0 "${iplimit_banned_log_path}"
