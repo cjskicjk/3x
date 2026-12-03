@@ -2,9 +2,19 @@
 
 3x-ui 是 Xray 的网页管理面板，支持 VLESS、VMess、Trojan、Shadowsocks、Hysteria 等协议，面板自带中文界面。
 
-## 快速入门
+## 不要域名一键安装（推荐）
 
-SSH 登录服务器后执行一键安装：
+SSH 登录服务器后执行，全自动安装，不用域名、不用交互：
+
+```bash
+XUI_AUTO=1 bash <(curl -Ls https://raw.githubusercontent.com/Teminuosi/3x-ui/main/install.sh)
+```
+
+装完会生成随机的面板端口、用户名、密码和访问路径，务必记下来。
+
+## 官方版安装
+
+官方脚本（MHSanaei/3x-ui），交互式安装：
 
 ```bash
 bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh)
@@ -16,7 +26,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.
 bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh) v3.7.0
 ```
 
-安装过程中会生成随机的用户名、密码和访问路径，务必记下来。安装完成后，运行命令 `x-ui` 打开管理菜单，可以启动/停止服务、查看或重置登录凭据、管理 SSL 证书等。
+安装完成后，运行命令 `x-ui` 打开管理菜单，可以启动/停止服务、查看或重置登录凭据、管理 SSL 证书等。
 
 ## 打开面板并切换中文
 
