@@ -1054,12 +1054,12 @@ update_geo() {
             ;;
         2)
             update_geofiles "IR"
-            echo -e "${green}chocolate4u datasets have been updated successfully!${plain}"
+            echo -e "${green}chocolate4u 数据集已成功更新！${plain}"
             restart
             ;;
         3)
             update_geofiles "RU"
-            echo -e "${green}runetfreedom datasets have been updated successfully!${plain}"
+            echo -e "${green}runetfreedom 数据集已成功更新！${plain}"
             restart
             ;;
         4)
@@ -1297,7 +1297,7 @@ ssl_cert_issue_for_ip() {
             apk add socat curl openssl > /dev/null 2>&1
             ;;
         *)
-            LOGW "Unsupported OS for automatic socat installation"
+            LOGW "不支持的操作系统，无法自动安装 socat"
             ;;
     esac
 
@@ -1457,7 +1457,7 @@ ssl_cert_issue() {
             apk add socat curl openssl > /dev/null 2>&1
             ;;
         *)
-            LOGW "Unsupported OS for automatic socat installation"
+            LOGW "不支持的操作系统，无法自动安装 socat"
             ;;
     esac
     if [ $? -ne 0 ]; then
@@ -2275,7 +2275,7 @@ SSH_port_forwarding() {
                 [[ "$listen_choice" == "2" ]] && read -rp "输入要监听的自定义 IP： " config_listenIP
 
                 ${xui_folder}/x-ui setting -listenIP "${config_listenIP}" > /dev/null 2>&1
-                echo -e "${green}listen IP has been set to ${config_listenIP}.${plain}"
+                echo -e "${green}监听 IP 已设置为 ${config_listenIP}.${plain}"
                 echo -e "\n${green}SSH 端口转发配置：${plain}"
                 echo -e "标准 SSH 命令："
                 echo -e "${yellow}ssh -L 2222:${config_listenIP}:${existing_port} root@${server_ip}${plain}"

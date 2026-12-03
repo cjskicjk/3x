@@ -388,7 +388,7 @@ setup_ip_certificate() {
 
     # Choose port for HTTP-01 listener (default 80, prompt override)
     local WebPort=""
-    auto_read WebPort "80" "Port to use for ACME HTTP-01 listener (default 80): "
+    auto_read WebPort "80" "用于 ACME HTTP-01 监听的端口（默认 80）："
     WebPort="${WebPort:-80}"
     if ! [[ "${WebPort}" =~ ^[0-9]+$ ]] || ((WebPort < 1 || WebPort > 65535)); then
         echo -e "${red}提供的端口无效。回退到 80。${plain}"
@@ -593,7 +593,7 @@ ssl_cert_issue() {
 
     # Setup reload command
     reloadCmd="systemctl restart x-ui || rc-service x-ui restart"
-    echo -e "${green}Default --reloadcmd for ACME is: ${yellow}systemctl restart x-ui || rc-service x-ui restart${plain}"
+    echo -e "${green}ACME 的默认 --reloadcmd 为：${yellow}systemctl restart x-ui || rc-service x-ui restart${plain}"
     echo -e "${green}此命令将在每次签发和续期证书时运行。${plain}"
     auto_read setReloadcmd "n" "您是否要修改 ACME 的 --reloadcmd？(y/n)："
     if [[ "$setReloadcmd" == "y" || "$setReloadcmd" == "Y" ]]; then
@@ -609,7 +609,7 @@ ssl_cert_issue() {
             2)
                 echo -e "${yellow}建议将 x-ui 重启放在最后${plain}"
                 read -rp "请输入你的自定义 reloadcmd：" reloadCmd
-                echo -e "${green}Reloadcmd is: ${reloadCmd}${plain}"
+                echo -e "${green}Reloadcmd 为：${reloadCmd}${plain}"
                 ;;
             *)
                 echo -e "${green}保持默认的 reloadcmd${plain}"
@@ -669,10 +669,10 @@ ssl_cert_issue() {
         if [[ -f "$webCertFile" && -f "$webKeyFile" ]]; then
             ${xui_folder}/x-ui cert -webCert "$webCertFile" -webCertKey "$webKeyFile"
             echo -e "${green}已为面板设置证书路径${plain}"
-            echo -e "${green}Certificate File: $webCertFile${plain}"
-            echo -e "${green}Private Key File: $webKeyFile${plain}"
+            echo -e "${green}证书文件：$webCertFile${plain}"
+            echo -e "${green}私钥文件：$webKeyFile${plain}"
             echo ""
-            echo -e "${green}Access URL: https://${domain}:${existing_port}/${existing_webBasePath}${plain}"
+            echo -e "${green}访问链接：https://${domain}:${existing_port}/${existing_webBasePath}${plain}"
             echo -e "${yellow}面板将重启以应用 SSL 证书...${plain}"
             systemctl restart x-ui 2> /dev/null || rc-service x-ui restart 2> /dev/null
         else
@@ -844,7 +844,7 @@ prompt_and_setup_ssl() {
             SSL_HOST="${server_ip}"
 
             local bind_local=""
-            auto_read bind_local "n" "Bind the panel to 127.0.0.1 only? (recommended — forces SSH tunnel / reverse-proxy access) [y/N]: "
+            auto_read bind_local "n" "仅将面板绑定到 127.0.0.1？（推荐 — 强制通过 SSH 隧道 / 反向代理访问）[y/N]："
             if [[ "$bind_local" == "y" || "$bind_local" == "Y" ]]; then
                 ${xui_folder}/x-ui setting -listenIP "127.0.0.1" > /dev/null 2>&1
                 SSL_HOST="127.0.0.1"
@@ -1041,12 +1041,12 @@ EOF
             echo -e "${green}     面板安装完成！         ${plain}"
             echo -e "${green}═══════════════════════════════════════════${plain}"
             echo -e "${green}用户名：    ${config_username}${plain}"
-            echo -e "${green}Password:    ${config_password}${plain}"
-            echo -e "${green}Port:        ${config_port}${plain}"
+            echo -e "${green}密码：    ${config_password}${plain}"
+            echo -e "${green}端口：        ${config_port}${plain}"
             echo -e "${green}WebBasePath： ${config_webBasePath}${plain}"
-            echo -e "${green}Database:    ${db_label}${plain}"
-            echo -e "${green}Access URL:  ${SSL_SCHEME}://${SSL_HOST}:${config_port}/${config_webBasePath}${plain}"
-            echo -e "${green}API Token:   ${config_apiToken}${plain}"
+            echo -e "${green}数据库：    ${db_label}${plain}"
+            echo -e "${green}访问链接：${SSL_SCHEME}://${SSL_HOST}:${config_port}/${config_webBasePath}${plain}"
+            echo -e "${green}API 令牌：   ${config_apiToken}${plain}"
             echo -e "${green}═══════════════════════════════════════════${plain}"
             echo -e "${yellow}⚠ 重要提示：请安全保存这些凭据！${plain}"
             if [[ "$SSL_SCHEME" == "https" ]]; then
@@ -1068,10 +1068,10 @@ EOF
                 echo -e "${yellow}Let's Encrypt 现在同时支持域名和 IP 地址！${plain}"
                 echo ""
                 prompt_and_setup_ssl "${existing_port}" "${config_webBasePath}" "${server_ip}" 4
-                echo -e "${green}Access URL:  ${SSL_SCHEME}://${SSL_HOST}:${existing_port}/${config_webBasePath}${plain}"
+                echo -e "${green}访问链接：${SSL_SCHEME}://${SSL_HOST}:${existing_port}/${config_webBasePath}${plain}"
             else
                 # If a cert already exists, just show the access URL
-                echo -e "${green}Access URL: https://${server_ip}:${existing_port}/${config_webBasePath}${plain}"
+                echo -e "${green}访问链接：https://${server_ip}:${existing_port}/${config_webBasePath}${plain}"
             fi
         fi
     else
@@ -1084,7 +1084,7 @@ EOF
             echo -e "已生成新的随机登录凭据："
             echo -e "###############################################"
             echo -e "${green}用户名： ${config_username}${plain}"
-            echo -e "${green}Password: ${config_password}${plain}"
+            echo -e "${green}密码：${config_password}${plain}"
             echo -e "###############################################"
         else
             echo -e "${green}用户名、密码和 WebBasePath 已正确设置。${plain}"
@@ -1101,12 +1101,12 @@ EOF
             echo -e "${yellow}Let's Encrypt 现在同时支持域名和 IP 地址！${plain}"
             echo ""
             prompt_and_setup_ssl "${existing_port}" "${existing_webBasePath}" "${server_ip}" 4
-            echo -e "${green}Access URL:  ${SSL_SCHEME}://${SSL_HOST}:${existing_port}/${existing_webBasePath}${plain}"
+            echo -e "${green}访问链接：${SSL_SCHEME}://${SSL_HOST}:${existing_port}/${existing_webBasePath}${plain}"
         else
             echo -e "${green}SSL 证书已配置。无需操作。${plain}"
             # Re-install over an existing config prints nothing actionable above,
             # so surface the access URL here (cert present → https).
-            [[ -n "$server_ip" ]] && echo -e "${green}Access URL: https://${server_ip}:${existing_port}/${existing_webBasePath}${plain}"
+            [[ -n "$server_ip" ]] && echo -e "${green}访问链接：https://${server_ip}:${existing_port}/${existing_webBasePath}${plain}"
         fi
     fi
 
